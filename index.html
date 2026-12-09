@@ -1376,10 +1376,31 @@
         display: none;
       }
     }
+    /* 专属祝福只在第二个空间控件（爱心模式）中显示，不遮挡场景操作。 */
+    #heartDedication {
+      position: fixed;
+      top: max(90px, 14vh);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(88vw, 680px);
+      margin: 0;
+      z-index: 20;
+      text-align: center;
+      color: #ffe4ed;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: clamp(18px, 3.6vw, 30px);
+      font-weight: 600;
+      line-height: 1.9;
+      letter-spacing: 0.08em;
+      text-shadow: 0 2px 8px #241021, 0 0 24px rgba(255, 130, 170, 0.65);
+      pointer-events: none;
+    }
+    #heartDedication[hidden] { display: none; }
   </style>
 </head>
 <body>
   <div id="canvasContainer"></div>
+  <p id="heartDedication" role="status" aria-live="polite" hidden>亲爱的何齐玲天天开心，平平安安，永远不烧心</p>
   <div id="vignetteOverlay"></div>
   <canvas id="overlayFxCanvas"></canvas>
 
@@ -3685,6 +3706,8 @@
       }
 
       function syncNavigationUI() {
+        // 点击爱心或按数字 2 进入爱心模式时显示祝福，切换到其他模式时隐藏。
+        document.getElementById('heartDedication').hidden = state.spatialMode !== 'heart';
         document.querySelectorAll('.spatial-mode-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.mode === state.spatialMode);
         });
